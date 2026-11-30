@@ -1,0 +1,142 @@
+import { QUALITY, QUALITY_LABEL, QualityTier } from '../config'
+import { CameraMode, TIME_PRESETS, useUI } from '../store'
+
+const MODES: Array<{ id: CameraMode; label: string; title: string }> = [
+  { id: 'orbit', label: '漫游', title: '自由环绕' },
+  { id: 'tour', label: '巡游', title: '五机位电影巡游' },
+  { id: 'river', label: '滨水', title: '贴河面低空飞行' },
+]
+
+function formatTime(t: number): string {
+  const hours = t * 24
+  const h = Math.floor(hours) % 24
+  const m = Math.floor((hours - Math.floor(hours)) * 60)
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
+}
+
+export function ControlPanel() {
+  const timeOfDay = useUI((s) => s.timeOfDay)
+  const quality = useUI((s) => s.quality)
+  const mode = useUI((s) => s.cameraMode)
+  const paused = useUI((s) => s.trafficPaused)
+  const setTime = useUI((s) => s.setTime)
+  const setQuality = useUI((s) => s.setQuality)
+  const setCameraMode = useUI((s) => s.setCameraMode)
+  const toggleTraffic = useUI((s) => s.toggleTraffic)
+  const replayIntro = useUI((s) => s.replayIntro)
+  const lens = useUI((s) => s.lens)
+  const setLens = useUI((s) => s.setLens)
+
+  const activePreset = TIME_PRESETS.find((p) => Math.abs(p.t - timeOfDay) < 0.012)?.label
+
+  return (
+    <section className="panel control-panel" aria-label="场景控制">
+      <div className="panel-head">
+        <span className="panel-title">时刻 / TIME</span>
+        <span className="time-readout">{formatTime(timeOfDay)}</span>
+      </div>
+
+      <input
+        className="time-slider"
+        type="range"
+        min={0}
+        max={24}
+        step={0.05}
+        value={timeOfDay * 24}
+        onChange={(e) => setTime(Number(e.target.value) / 24)}
+        onInput={(e) => setTime(Number((e.target as HTMLInputElement).value) / 24)}
+        aria-label="时刻滑杆"
+      />
+
+      <div className="preset-row">
+        {TIME_PRESETS.map((p) => (
+          <button
+            key={p.label}
+            type="button"
+            className={`preset ${activePreset === p.label ? 'active' : ''}`}
+            onClick={() => setTime(p.t)}
+          >
+            <span className={`preset-dot dot-${p.label}`} />
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="divider" />
+
+      <div className="seg-row">
+        <span className="seg-label">画质</span>
+        <div className="seg" role="group" aria-label="画质">
+          {(Object.keys(QUALITY) as QualityTier[]).map((q) => (
+            <button
+              key={q}
+              type="button"
+              className={quality === q ? 'on' : ''}
+              onClick={() => setQuality(q)}
+              aria-pressed={quality === q}
+            >
+              {QUALITY_LABEL[q]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="seg-row">
+        <span className="seg-label">镜头</span>
+        <div className="seg" role="group" aria-label="镜头模式">
+          {MODES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={mode === m.id ? 'on' : ''}
+              onClick={() => setCameraMode(m.id)}
+              aria-pressed={mode === m.id}
+              title={m.title}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="seg-row">
+        <span className="seg-label">视图</span>
+        <div className="seg" role="group" aria-label="视图">
+          <button
+            type="button"
+            className={lens === 'wide' ? 'on' : ''}
+            onClick={() => setLens('wide')}
+            aria-pressed={lens === 'wide'}
+            title="三分之四俯瞰 · 河面 / 桥 / 天际线"
+          >
+            全景
+          </button>
+          <button
+            type="button"
+            className={lens === 'cinema' ? 'on' : ''}
+            onClick={() => setLens('cinema')}
+            aria-pressed={lens === 'cinema'}
+            title="更近的电影式三分之四机位"
+          >
+            影棚
+          </button>
+        </div>
+      </div>
+
+      <div className="toggle-row">
+        <button
+          type="button"
+          className={`toggle ${!paused ? 'on' : ''}`}
+          onClick={toggleTraffic}
+          aria-pressed={!paused}
+        >
+          <span className="dot" />
+          交通 {paused ? '暂停' : '运行'}
+        </button>
+        <button type="button" className="ghost" onClick={replayIntro}>
+          重播运镜
+        </button>
+      </div>
+    </section>
+  )
+}

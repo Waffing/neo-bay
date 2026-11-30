@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+.npm-cache/
+
+# build output
+dist/
+.tmp/
+
+# raw acceptance captures (curated copies live in docs/screens/)
+shots/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# python
+__pycache__/
+*.pyc
