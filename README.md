@@ -15,6 +15,9 @@ React 18 · TypeScript · Three.js r170 · React Three Fiber · WebGL2 · postpr
 
 ![NEO BAY golden dusk hero shot](docs/screens/hero-dusk.webp)
 
+**Live showcase →** [hero](docs/screens/hero-dusk.png) · [night](docs/screens/night.png) · [noon](docs/screens/noon.png) · [dawn](docs/screens/dawn.png) ·
+[architecture notes](docs/ARCHITECTURE.md) · [making-of & tools](docs/MAKING-OF.md) · [original prompt](docs/PROMPT.md)
+
 > Default state: **18:43, Golden Dusk** — blue-hour sky, low amber sun, windows just switching on,
 > the camera parked in a three-quarter aerial that reads *foreground river → midground cable-stayed bridge → background CBD*.
 
