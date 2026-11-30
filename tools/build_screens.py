@@ -2,7 +2,8 @@
 
 Raw captures live in shots/ (git-ignored); this script picks the best frames,
 downscales them for the web and writes files the README links to.
-Run: python tools/build_screens.py
+Run after `python .tmp/check_pages.py` (or any capture script):
+    python tools/build_screens.py
 """
 
 from pathlib import Path
@@ -14,15 +15,16 @@ SRC = ROOT / "shots"
 OUT = ROOT / "docs" / "screens"
 OUT.mkdir(parents=True, exist_ok=True)
 
+# Chinese-UI captures (produced by the verification pass).
 PICKS = {
-    "hero-dusk": "l-hero.png",
-    "night": "l-night.png",
-    "noon": "l-noon.png",
-    "dawn": "l-dawn.png",
-    "tour": "q-tour.png",
-    "river": "q-river.png",
-    "cinema": "q-cinema.png",
-    "loading": "l-intro.png",
+    "hero-dusk": "zh-hero.png",
+    "night": "zh-夜晚.png",
+    "noon": "zh-正午.png",
+    "dawn": "zh-清晨.png",
+    "tour": "zh-tour.png",
+    "river": "zh-river.png",
+    "cinema": "zh-cinema.png",
+    "loading": "zh-intro.png",
 }
 
 for name, src in PICKS.items():

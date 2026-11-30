@@ -12,6 +12,8 @@ export type CameraMode = 'orbit' | 'tour' | 'river'
 interface UIState {
   timeOfDay: number
   quality: QualityTier
+  /** true until the player picks a tier by hand (drives the 自动 badge) */
+  qualityAuto: boolean
   cameraMode: CameraMode
   trafficPaused: boolean
   showStats: boolean
@@ -74,6 +76,7 @@ const initialQuality = resolveInitialQuality()
 export const useUI = create<UIState>((set) => ({
   timeOfDay: DEFAULT_TIME,
   quality: initialQuality,
+  qualityAuto: true,
   cameraMode: 'orbit',
   trafficPaused: false,
   showStats: true,
@@ -85,7 +88,7 @@ export const useUI = create<UIState>((set) => ({
   loaded: false,
   qualitySettings: QUALITY[initialQuality],
   setTime: (t) => set({ timeOfDay: clamp(t, 0, 1) }),
-  setQuality: (q) => set({ quality: q, qualitySettings: QUALITY[q] }),
+  setQuality: (q) => set({ quality: q, qualitySettings: QUALITY[q], qualityAuto: false }),
   setCameraMode: (m) => set({ cameraMode: m }),
   toggleTraffic: () => set((s) => ({ trafficPaused: !s.trafficPaused })),
   toggleStats: () => set((s) => ({ showStats: !s.showStats })),

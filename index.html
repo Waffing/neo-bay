@@ -6,13 +6,16 @@
     <meta name="theme-color" content="#070a10" />
     <meta
       name="description"
-      content="NEO BAY · 暮光新湾 — 程序化生成的黄昏城市，React + WebGL2 + Three.js。"
+      content="NEO BAY · 暮光新湾 — 用 React + WebGL2 + Three.js 程序化生成的黄金黄昏城市，零外链素材。"
     />
+    <meta property="og:title" content="NEO BAY · 暮光新湾" />
+    <meta property="og:description" content="程序化生成的黄金黄昏城市 · React + WebGL2 + Three.js" />
+    <meta property="og:type" content="website" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f18'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23ffb36b'/%3E%3C/svg%3E"
     />
-    <title>NEO BAY · 暮光新湾</title>
+    <title>NEO BAY · 暮光新湾 — 程序化黄昏城市</title>
     <style>
       html,
       body {
@@ -23,21 +26,71 @@
         overflow: hidden;
       }
       #root:empty::after {
-        content: "NEO BAY";
+        content: "NEO BAY · 暮光新湾";
         position: fixed;
         inset: 0;
         display: grid;
         place-items: center;
-        font: 200 42px/1 "Segoe UI", system-ui, sans-serif;
+        font: 200 34px/1 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
         letter-spacing: 0.3em;
         text-indent: 0.3em;
         color: #f7f0e3;
         opacity: 0.6;
       }
+      #boot-error {
+        display: none;
+        position: fixed;
+        inset: 0;
+        place-items: center;
+        background: #070a10;
+        font: 14px/1.8 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+        color: #e7e2d8;
+      }
+      #boot-error .card {
+        max-width: 460px;
+        padding: 28px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        background: rgba(16, 21, 31, 0.85);
+      }
+      #boot-error h2 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        font-weight: 400;
+      }
+      #boot-error p {
+        margin: 0 0 6px;
+        color: rgba(236, 230, 218, 0.62);
+      }
+      #boot-error code {
+        color: #ffcf9a;
+      }
     </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="boot-error">
+      <div class="card">
+        <h2>浏览器不支持 WebGL2</h2>
+        <p>这座城需要 WebGL2 渲染。请使用较新版本的 Chrome / Edge / Firefox，并在设置中开启“硬件加速”。</p>
+        <p>如果是远程桌面或虚拟机，请改为在本机浏览器打开。</p>
+      </div>
+    </div>
+    <script>
+      // Fail fast with a readable Chinese message instead of a blank page.
+      (function () {
+        try {
+          var canvas = document.createElement('canvas')
+          var gl = canvas.getContext('webgl2')
+          if (!gl) {
+            document.getElementById('boot-error').style.display = 'grid'
+            document.getElementById('root').style.display = 'none'
+          }
+        } catch (e) {
+          document.getElementById('boot-error').style.display = 'grid'
+        }
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

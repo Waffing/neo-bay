@@ -2,7 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // NEO BAY · 暮光新湾 — Vite config
+// `base: './'` keeps the build relocatable (GitHub Pages serves from /neo-bay/).
 export default defineConfig({
+  base: './',
   plugins: [react()],
   server: {
     // scripts/ + shots/ are written by the Playwright check harness at runtime;

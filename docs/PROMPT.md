@@ -204,6 +204,21 @@ README.md：写清启动命令、操作说明、画质说明、已知限制（�
 修复后重新 build，并汇报：根因是什么、改了哪几处、首屏自检结果。
 ```
 
+## Turn 5 — 发布与中文化
+
+```
+帮我上传到我的GitHub仓库 并且设置为公开 并且附带制作工具和提示词 做到最好
+```
+
+```
+在线 Demo帮我加进去 并且页面使用中文的
+```
+
+> 这一轮的结果：仓库 [github.com/Waffing/neo-bay](https://github.com/Waffing/neo-bay)（Public）、
+> GitHub Actions 自动部署到 [waffing.github.io/neo-bay](https://waffing.github.io/neo-bay/)、
+> 界面文案全部改为中文（`lang="zh-CN"`、中文标题、中文按钮与 HUD、WebGL2 缺失时的中文提示页），
+> 并新增 `docs/MAKING-OF.md`（制作工具清单）与本文档（原始提示词归档）。
+
 ---
 
 # 用这个提示词复刻的要点

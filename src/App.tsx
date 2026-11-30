@@ -51,10 +51,12 @@ class SceneBoundary extends Component<{ children: ReactNode }, { message: string
       return (
         <div className="fatal">
           <div className="fatal-card">
-            <div className="fatal-kicker">RENDERER OFFLINE</div>
-            <h2>无法启动 3D 场景</h2>
+            <div className="fatal-kicker">渲染器未能启动</div>
+            <h2>无法加载 3D 场景</h2>
             <p>{this.state.message}</p>
-            <p className="fatal-hint">请使用支持 WebGL2 的 Chrome / Edge / Firefox，并确认硬件加速已开启。</p>
+            <p className="fatal-hint">
+              请使用支持 WebGL2 的 Chrome / Edge / Firefox，并确认浏览器已开启硬件加速；刷新页面可重试。
+            </p>
           </div>
         </div>
       )
@@ -105,7 +107,6 @@ export default function App() {
         <Stats />
         <div className="hint">拖拽旋转 · 滚轮缩放 · 右键平移</div>
       </div>
-
       <Loading loaded={loaded} />
     </div>
   )

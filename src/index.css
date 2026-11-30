@@ -97,6 +97,12 @@ canvas {
 }
 
 .brand-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.brand-en {
   font-size: 15px;
   font-weight: 300;
   letter-spacing: 0.46em;
@@ -104,23 +110,37 @@ canvas {
   text-shadow: 0 1px 24px rgba(0, 0, 0, 0.65);
 }
 
+.brand-cn {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  color: rgba(247, 240, 227, 0.86);
+  text-shadow: 0 1px 20px rgba(0, 0, 0, 0.6);
+}
+
 .brand-sub {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   margin-top: 9px;
-  font-size: 9.5px;
-  letter-spacing: 0.2em;
+  font-size: 10px;
+  letter-spacing: 0.16em;
   color: var(--ink-dim);
-  text-transform: uppercase;
 }
 
-.brand-cn {
-  letter-spacing: 0.34em;
+.brand-phase {
+  color: #ffd9b0;
+  letter-spacing: 0.24em;
 }
 
 .brand-sep {
-  color: rgba(255, 179, 107, 0.55);
+  color: rgba(255, 179, 107, 0.5);
+}
+
+.brand-en-sub {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .brand-line {
@@ -157,9 +177,9 @@ canvas {
 }
 
 .panel-title {
-  font-size: 9px;
-  letter-spacing: 0.26em;
-  color: var(--ink-faint);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: rgba(236, 230, 218, 0.6);
   text-transform: uppercase;
 }
 
@@ -263,8 +283,8 @@ canvas {
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.028);
-  color: rgba(236, 230, 218, 0.58);
-  font-size: 10.5px;
+  color: rgba(236, 230, 218, 0.74);
+  font-size: 11px;
   letter-spacing: 0.06em;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
@@ -316,10 +336,23 @@ canvas {
 }
 
 .seg-label {
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  color: var(--ink-faint);
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: rgba(236, 230, 218, 0.58);
+}
+
+.auto-tag {
+  font-style: normal;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: rgba(255, 224, 190, 0.95);
+  background: rgba(255, 179, 107, 0.16);
+  border: 1px solid rgba(255, 179, 107, 0.3);
 }
 
 .seg {
@@ -338,8 +371,8 @@ canvas {
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: rgba(236, 230, 218, 0.48);
-  font-size: 10.5px;
+  color: rgba(236, 230, 218, 0.66);
+  font-size: 11px;
   letter-spacing: 0.04em;
   transition: background 0.18s ease, color 0.18s ease;
 }
@@ -427,9 +460,9 @@ canvas {
   padding: 9px 12px;
   border: 0;
   background: transparent;
-  color: rgba(236, 230, 218, 0.38);
-  font-size: 8.5px;
-  letter-spacing: 0.24em;
+  color: rgba(236, 230, 218, 0.6);
+  font-size: 11px;
+  letter-spacing: 0.2em;
 }
 
 .stats-head:hover {
@@ -437,10 +470,10 @@ canvas {
 }
 
 .stats-head .chev {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
   letter-spacing: 0;
-  color: rgba(236, 230, 218, 0.3);
+  color: rgba(236, 230, 218, 0.7);
 }
 
 .stats-body {
@@ -457,7 +490,7 @@ canvas {
 }
 
 .stat-num {
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 300;
   line-height: 1.05;
   color: #f1ebdf;
@@ -469,9 +502,9 @@ canvas {
 }
 
 .stat-label {
-  font-size: 7.5px;
-  letter-spacing: 0.18em;
-  color: rgba(236, 230, 218, 0.32);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: rgba(236, 230, 218, 0.66);
 }
 
 /* ----------------------------------------------------------------- hint */

@@ -166,7 +166,13 @@ export const QUALITY: Record<QualityTier, QualitySettings> = {
 }
 
 export const QUALITY_LABEL: Record<QualityTier, string> = {
-  high: 'High',
-  medium: 'Medium',
-  low: 'Low',
+  high: '高',
+  medium: '中',
+  low: '低',
+}
+
+export const QUALITY_FULL_LABEL: Record<QualityTier, string> = {
+  high: '高画质',
+  medium: '中画质',
+  low: '低画质',
 }
